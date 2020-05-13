@@ -2,4 +2,4 @@ The regolith-system wiki is a place to collaborate on software designs associate
 
 Designs
 
-regolith-greeter
+[[regolith-greeter]]
