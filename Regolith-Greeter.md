@@ -31,7 +31,7 @@ In no particular order:
 - Navigation tips and Remontoire
 - Link to documentation and what you can find there
 - List of main new features
-[KG] What about asking the user for preferences like default look, default meta key, etc.?
+- [KG] What about asking the user for preferences like default look, default meta key, etc.?
 ## Other Notes
 
 - This is the dialog that GNOME has that Ubuntu customizes for this purpose: https://wiki.gnome.org/Design/OS/InitialSetup  It's interesting to note that this is an interactive UI. Questions are asked changes are made to the system as a result.
