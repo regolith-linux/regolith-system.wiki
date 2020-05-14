@@ -8,7 +8,7 @@ The Regolith Greeter is meant to provide an onboarding to the user with key info
 
 - Welcome the user
 - Thank him/her for installing Regolith
-- Introduce the basic operating system features to make the user productive quickly. Ex: switch workspaces, open firefox, open terminal, open control center. *[KG] This I think is the core, and the challenging part.  Mobile apps often employ clever overlays to guide users through common workflows.*
+- Introduce the basic operating system features to make the user productive quickly. Ex: switch workspaces, open firefox, open terminal, open control center. *[KG] This I think is the core, and the challenging part.  Mobile apps often employ [clever overlays](https://www.pinterest.com/Johnsenmc/app-overlay-examples/) to guide users through common workflows.*
 - Highlight of the latest features that make Regolith special *[KG] Does this imply the greeter runs on every update, point release updates, major version updates, or just at install time?*
 
 ## Tenets
