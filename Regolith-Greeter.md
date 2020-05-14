@@ -21,7 +21,9 @@ The Regolith Greeter is meant to provide an onboarding to the user with key info
 
 The Greeter is a simple slideshow. [Example template](https://app.moqups.com/Mnq4cV8LuR/view/page/ad64222d5).
 
-_Guillaume: We could decide to make something more complex along the lines of what Budgie or Mint do but I would be more in favor of keeping it lightweight._  [KG] I'm unaware of Budgie and Mint's approach, do you have a link to share?
+_Guillaume: We could decide to make something more complex along the lines of what Budgie or Mint do but I would be more in favor of keeping it lightweight._  
+
+[KG] I'm unaware of Budgie and Mint's approach, do you have a link to share?
 
 ## Content
 
