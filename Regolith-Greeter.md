@@ -1,6 +1,6 @@
 ## Overview
 
-The Regolith Greeter is an application that is launched automatically on the user's first login as part of the _First Time User Experience_ and orients the user to the main operating system features.
+The Regolith Greeter is an application that is launched automatically on the user's first login as part of the _First Time User Experience_ (FTUE) and orients the user to the main operating system features.
 
 ## Goals
 
