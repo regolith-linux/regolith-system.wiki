@@ -34,4 +34,4 @@ In no particular order:
 [KG] What about asking the user for preferences like default look, default meta key, etc.?
 ## Other Notes
 
-This is the dialog that GNOME has that Ubuntu customizes for this purpose: https://wiki.gnome.org/Design/OS/InitialSetup  It's interesting to note that this is an interactive UI.  Questions are asked changes are made to the system as a result.
+- This is the dialog that GNOME has that Ubuntu customizes for this purpose: https://wiki.gnome.org/Design/OS/InitialSetup  It's interesting to note that this is an interactive UI. Questions are asked changes are made to the system as a result.
