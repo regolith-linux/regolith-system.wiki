@@ -15,7 +15,7 @@ The Regolith Greeter is meant to provide an onboarding to the user with key info
 
 - The user should be able to skip the greeter easily.
 - The onboarding experience should be quick and simple.
-- [KG] Do we favor providing the most up-to-date info or the robustness app (ie no network access)
+- [KG] Do we favor providing the most up-to-date info or the robustness of the app (ie no network access)
 
 ## Design
 
