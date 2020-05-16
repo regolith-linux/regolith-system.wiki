@@ -44,4 +44,4 @@ In no particular order:
 
 - This is the dialog that GNOME has that Ubuntu customizes for this purpose: https://wiki.gnome.org/Design/OS/InitialSetup  It's interesting to note that this is an interactive UI. Questions are asked changes are made to the system as a result.
 - It will need a name taken from the Alastair Reynolds Revelation Space fiction.
-  - *[GD] Recommended read?*
+  - *[GD] Recommended read?*  [KG] :smile: It depends on your taste. I liked the books but favor this writer simply because I like the proper nouns he comes up with.
