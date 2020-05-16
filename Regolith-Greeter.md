@@ -38,6 +38,7 @@ In no particular order:
 - List of main new features
 - [KG] What about asking the user for preferences like default look, default meta key, etc.?
   - *[GD] I like this idea a lot. I'd focus on similar Regolith specific config tweaks as you mention, instead of going for a full on Gnome Initial Setup. The former is similar to what Elementary does which I think is a good balance.* 
+ - Tell the user where their gsettings backup is and how to restore them should they remove regolith.
 
 ## Other Notes
 
