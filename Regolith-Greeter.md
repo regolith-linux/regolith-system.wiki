@@ -38,6 +38,7 @@ In no particular order:
 - Navigation tips and Remontoire
 - Link to documentation and what you can find there
 - List of main new features
+- [KG] Notes about breaking changes from previous version?  (i3 config changes, i3xrocks, etc.)
 - [KG] What about asking the user for preferences like default look, default meta key, etc.?
   - *[GD] I like this idea a lot. I'd focus on similar Regolith specific config tweaks as you mention, instead of going for a full on Gnome Initial Setup. The former is similar to what Elementary does which I think is a good balance.* 
  - ~~Tell the user where their gsettings backup is and how to restore them should they remove regolith.~~
