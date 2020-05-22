@@ -11,6 +11,7 @@ The Regolith Greeter is meant to provide an onboarding to the user with key info
 - Introduce the basic operating system features to make the user productive quickly. Ex: switch workspaces, open firefox, open terminal, open control center.
   - *[KG] This I think is the core, and the challenging part.  Mobile apps often employ [clever overlays](https://www.pinterest.com/Johnsenmc/app-overlay-examples/) to guide users through common workflows.*
   - *[GD] These look nice indeed. We could explore how to achieve this but I am wondering how many things would we have to highlight: the workspaces, the bar and remontoire (that's all there is on a fresh desktop)? If so, I'd use zoomed-in screenshots to make things easier.*
+  - *[KG] I realize I'm out on a limb here, but if the greeter were interactive, then users could be presented on-screen with key combos to try (for example, toggling horizontal/vertical window layout) and the overlay could respond (potentially) to show the effect of the user's keypress.
 - Highlight of the latest features that make Regolith special
   - *[KG] Does this imply the greeter runs on every update, point release updates, major version updates, or just at install time?*
   - *[GD] I would say for every v1.3, v1.4 if you update (not for a v1.4.2) and at install time.*
