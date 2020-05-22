@@ -15,6 +15,7 @@ The Regolith Greeter is meant to provide an onboarding to the user with key info
 - Highlight of the latest features that make Regolith special
   - *[KG] Does this imply the greeter runs on every update, point release updates, major version updates, or just at install time?*
   - *[GD] I would say for every v1.3, v1.4 if you update (not for a v1.4.2) and at install time.*
+  - [KG] +1.  This gets into [symver](https://github.com/regolith-linux/regolith-desktop/issues/414) as well.
 
 ## Tenets
 
@@ -39,7 +40,7 @@ In no particular order:
 - List of main new features
 - [KG] What about asking the user for preferences like default look, default meta key, etc.?
   - *[GD] I like this idea a lot. I'd focus on similar Regolith specific config tweaks as you mention, instead of going for a full on Gnome Initial Setup. The former is similar to what Elementary does which I think is a good balance.* 
- - Tell the user where their gsettings backup is and how to restore them should they remove regolith.
+ - ~~Tell the user where their gsettings backup is and how to restore them should they remove regolith.~~
 
 ## Other Notes
 
