@@ -20,6 +20,10 @@ This page describes the maintenance and development of Regolith from a task pers
 
 ## Publish Package Version to `unstable`
 
+* Pull commits locally if from others, or whatever local commits if from me.
+* `gbp dch` to update changelog with git commits.
+* Edit `/debian/changelog` with correct version and Ubuntu Release [R1].
+
 ## Synchronize Package Versions Across Ubuntu Releases
 
 ## Promote Packages from `unstable` to `stable`.
@@ -29,3 +33,8 @@ This page describes the maintenance and development of Regolith from a task pers
 ## Test a Snapshot of Regolith for a Release
 
 ## Perform a Regolith Release
+
+
+# Rules
+
+## R1: Packages should be published with changelog entry of oldest supported Ubuntu release (`bionic` as of 7/2/2020).
