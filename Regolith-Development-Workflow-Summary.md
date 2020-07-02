@@ -13,6 +13,11 @@ This page describes the maintenance and development of Regolith from a task pers
 
 ## Take user-contributed PR
 
+* Get notified of PR from email
+* Identify if code change results in general utility for most users, or is more of a personal concern.  If the latter, inform the user politely as such and that the PR will not be merged.  Also consider the complexity and volatility of the change.  Does the change make maintaining Regolith more difficult (things like version specific changes, changes that require Ubuntu-only packages or behavior, changes that are difficult to test, features that rely on specific hw configurations, etc.)
+* Assuming PR passes these tests, do a PR review.  Iterate until the changes is ready for inclusion.
+* Merge the change, publish package to `unstable` (see below), inform user in PR that package is available for testing.
+
 ## Publish Package Version to `unstable`
 
 ## Synchronize Package Versions Across Ubuntu Releases
