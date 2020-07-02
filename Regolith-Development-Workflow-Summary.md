@@ -22,7 +22,13 @@ This page describes the maintenance and development of Regolith from a task pers
 
 * Pull commits locally if from others, or whatever local commits if from me.
 * `gbp dch` to update changelog with git commits.
-* Edit `/debian/changelog` with correct version and Ubuntu Release [R1].
+* Edit `/debian/changelog` with correct version and Ubuntu Release (See Rule 1 below).
+# `gbp buildpackage` to locally test package build.  Address all lintian errors and warnings.  Some warnings cannot be fixed, or at least I don't yet understand how to fix them.
+# If during package build testing, changes are required, add them to existing commit (`git commit --amend`)
+# Once package build is ready, push package changes to GitHub
+# Go to local clone of `regolith-builder` repo, run `build.sh` script to generate source package and upload to launchpad (this step utilizes Launchpad PKI and as of 7/2/2020 only kgilmer has access to publish packages to Regolith PPAs).  Example invocation: `./build.sh package-model-R1.4.2.json ppa:regolith-linux/ubuntu/unstable /tmp/bb56 regolith-compositor-compton-glx`
+# Once package is uploaded, monitor email for build error notifications.  Iterate on package dev if errors.
+# Once package has built in `unstable`, sync package versions (see below)
 
 ## Synchronize Package Versions Across Ubuntu Releases
 
@@ -34,6 +40,9 @@ This page describes the maintenance and development of Regolith from a task pers
 
 ## Perform a Regolith Release
 
+## Add a New Package to Regolith
+
+* Update Package Model
 
 # Rules
 
