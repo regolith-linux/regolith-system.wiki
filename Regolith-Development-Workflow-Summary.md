@@ -26,15 +26,15 @@ We accept user contributions with the following steps:
 
 This task describes how code sitting on a computer makes it into a package that can be distributed to other users via the package manager facility.
 
-* Pull commits locally if from others, or whatever local commits if from me.
-* `gbp dch` to update changelog with git commits.
-* Edit `/debian/changelog` with correct version and Ubuntu Release (See Rule 1 below).
-* `gbp buildpackage` to locally test package build.  Address all lintian errors and warnings.  Some warnings cannot be fixed, or at least I don't yet understand how to fix them.
-* If during package build testing, changes are required, add them to existing commit (`git commit --amend`)
-* Once package build is ready, push package changes to GitHub
-* Go to local clone of `regolith-builder` repo, run `build.sh` script to generate source package and upload to launchpad (this step utilizes Launchpad PKI and as of 7/2/2020 only kgilmer has access to publish packages to Regolith PPAs).  Example invocation: `./build.sh package-model-R1.4.2.json ppa:regolith-linux/ubuntu/unstable /tmp/bb56 regolith-compositor-compton-glx`
-* Once package is uploaded, monitor email for build error notifications.  Iterate on package dev if errors.
-* Once package has built in `unstable`, sync package versions (see below)
+1. Pull commits locally if from others, or whatever local commits if from me.
+2. `gbp dch` to update changelog with git commits.
+3. Edit `/debian/changelog` with correct version and Ubuntu Release (See Rule 1 below).
+4. `gbp buildpackage` to locally test package build.  Address all lintian errors and warnings.  Some warnings cannot be fixed, or at least I don't yet understand how to fix them.
+5. If during package build testing, changes are required, add them to existing commit (`git commit --amend`)
+6. Once package build is ready, push package changes to GitHub
+7. Go to local clone of `regolith-builder` repo, run `build.sh` script to generate source package and upload to launchpad (this step utilizes Launchpad PKI and as of 7/2/2020 only kgilmer has access to publish packages to Regolith PPAs).  Example invocation: `./build.sh package-model-R1.4.2.json ppa:regolith-linux/ubuntu/unstable /tmp/bb56 regolith-compositor-compton-glx`
+8. Once package is uploaded, monitor email for build error notifications.  Iterate on package dev if errors.
+9. Once package has built in `unstable`, sync package versions (see below)
 
 ## Synchronize Package Versions Across Ubuntu Releases
 
@@ -105,9 +105,49 @@ The `regolith-builder` repo contains the files `create-iso.txt` and `package-iso
 
 ## Perform a Regolith Release
 
+Once testing a release in the `stable` PPA has been confirmed to be of acceptable quality, perform the following steps to execute the release:
+1. Communicate the upcoming update on the `release-plan` Slack channel, linking to the project.
+2. Sync all packages from the `stable` PPA to the `release` PPA.
+3. Communicate that users will now be able to update.  Provide release notes or link to project if none available.
+4. Generate a new ISO w/ the Cubic tool (described above) and upload this to the `regolith-desktop` releases page.  Use consistent entries for the various field when generating the release on GitHub.
+5. Communicate the update is available on the mailing list and Twitter.
+6. Monitor Slack and GitHub issues for any problems users may encounter.
+
 ## Add a New Package to Regolith
 
+1. Create the GitHub repo in the Regolith org.
+2. Use the debian package utilities to generate the package metadata that is stored in the `debian` directory.
+3. Use the debian package utilities to verify that the package builds succesfully locally.
+4. Follow the steps in task **Publish Package Version to `unstable`** from step 7 such that the new package is installable by users.
+
 ## Update Package Model
+
+The build scripts use a JSON file that defines a few things necessary in order to build source packages and upload them to launchpad.net.  These files live in the `regolith-builder` repo with the schema `package-model-<regolith version>.json`.  Here is an abbreviated snippet of `package-model-R1.4.1.txt`:
+
+```json
+{
+    "packages": [
+        {
+            "gitRepoUrl": "https://github.com/regolith-linux/regolith-system.git",
+            "packageName": "regolith-system",
+            "buildPath": "regolith-system",
+            "upstreamTarball": "",
+            "packageBranch": "master"
+        },
+    ...
+    ],
+    "copies": [
+        {
+            "ppaUrl": "~kgilmer/ubuntu/speed-ricer",
+            "packageName": "i3-snapshot",
+            "sourceVersion": "bionic",
+            "targetVersions": "eoan"
+        },
+    ]
+}
+```
+
+The file contains two sections, "packages" and "copies".  Packages defines how the `build.sh` script can go about generating a source package for a given package.  It requires the git repo, the name of the package, the root directory in the repo from which the build should execute, any specific source tarball to use, and the git branch.  The Copies section describes packages that are not built as part of Regolith but copied from other PPAs.  For example many GTK theme and icon packages are already hosted by other developers on launchpad.net and for Regolith, we simply need to copy them.
 
 # Rules
 
