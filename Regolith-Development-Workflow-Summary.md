@@ -149,6 +149,11 @@ The build scripts use a JSON file that defines a few things necessary in order t
 
 The file contains two sections, "packages" and "copies".  Packages defines how the `build.sh` script can go about generating a source package for a given package.  It requires the git repo, the name of the package, the root directory in the repo from which the build should execute, any specific source tarball to use, and the git branch.  The Copies section describes packages that are not built as part of Regolith but copied from other PPAs.  For example many GTK theme and icon packages are already hosted by other developers on launchpad.net and for Regolith, we simply need to copy them.
 
+Steps to add a new package model for a new Regolith version:
+1. Copy from the latest release to the new one.
+2. Make changes as needed to the new package model to support the new Regolith version.
+3. When running the `build.sh` script to generate source packages, specify the new package model in the parameter list.
+
 # Rules
 
 ## R1: Packages should be published with changelog entry of oldest supported Ubuntu release (`bionic` as of 7/2/2020).
