@@ -38,6 +38,31 @@ This task describes how code sitting on a computer makes it into a package that 
 
 ## Synchronize Package Versions Across Ubuntu Releases
 
+When a package is submitted to laundpad.net to be built into a PPA, the package is only built for the Ubuntu version (Bionic, Focal, etc.) that is listed in the package's changelog file.  Here is an example changelog (`debian/changelog`) snippet:
+
+```
+regolith-system (1.4.0.4-1) focal; urgency=medium
+
+  [ Ken Gilmer ]
+  * Add gbp conf file, cleanup.
+
+ -- Regolith Linux <regolith.linux@gmail.com>  Sat, 06 Jun 2020 12:39:39 -0700
+...
+```
+
+Here you can see `focal` is listed after the package version.  This means that when this package source was uploaded via `dput`, launchpad.net built it for the focal release.  Users running other versions of Ubuntu will not see this as an update for their system.  Because Regolith often supports 2 or 3 different releases, Launchpad needs to be instructed to build the packages for our other supported Ubuntu versions as well.  For packages that differ based on Ubuntu version (such as `regolith-desktop`) typically there is a seperate branch with a unique changelog entry for each Ubuntu target.  However for almost all other packages, each is able to run as-is on all supported Ubuntu versions, so we do not need to maintain anything per version, but we do have to copy the package.
+
+To do this we simply copy the package from the _source_ Ubuntu version to the _target_ Ubuntu version within the _same_ PPA.  This task is error prone and tedious, because the time it takes for launchpad.net to build a package greatly varies depending on load and other factors.  A package cannot be copied until it's completely finished building.  Attempting to do so will result in an error. Additionally, packages can only be copied from older Ubuntu versions to newer versions.  So, we must first build a package for the earliest supported version, and then copy it in order to each later version.  All the while keeping the timing constraints in mind so we do not perform an operation on a package that hasn't completed building (copying is also considered building in launchpad.net).
+
+It may be possible to write a program that can monitor the state of all packages within a PPA and attempt to copy packages to keep versions consistent, but this program has yet to be written. The current process is to run a script that performs the copies from older to newer versions and simply sleeps between operations hoping to get lucky with the package build times.  This makes it slow and error prone.
+
+* For the package recently published to a PPA, verify that the package has completed building, and that it is on the oldest possible version.
+* From the `regolith-builder` repo, run the `sync-pkg-version.sh` script, and specify the package name.  The following example will copy the package `regolith-compoisitor-compton-glx` from `bionic` to `eoan`, and then `focal` (note this will change in the future with Ubuntu versions) in the `unstable` PPA:
+```bash
+$ ./sync-pkg-version.sh unstable regolith-compositor-compton-glx
+```
+* It's configured to pause 20 minutes between copies, so will take some time to complete.  When it's done, check the PPA page ([unstable](https://launchpad.net/~regolith-linux/+archive/ubuntu/unstable), [stable](https://launchpad.net/~regolith-linux/+archive/ubuntu/stable), [release](https://launchpad.net/~regolith-linux/+archive/ubuntu/release)) to determine if the copies were successful.  If not, run the script again until all supported Ubuntu versions have the same version.
+
 
 ## Promote Packages from `unstable` to `stable`.
 
