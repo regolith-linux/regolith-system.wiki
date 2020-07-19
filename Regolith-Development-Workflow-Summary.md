@@ -93,6 +93,16 @@ Keeping it simple, we rely on the [GitHub project planning feature](https://gith
 
 ## Test a Snapshot of Regolith for a Release
 
+The `stable` PPA is a staging area for the next upcoming Regolith release.  Packages should not be copied into the `release` PPA unless they are specifically critical bugs.  Features and lesser important bugs should be held in `stable` until a release occurs.
+
+### Testing via PPA
+
+To test the packages in stable, simply add the PPA to your test environment and install Regolith as it would normally be installed (substituting the `stable` PPA).
+
+### Testing an ISO
+
+The `regolith-builder` repo contains the files `create-iso.txt` and `package-iso-*` text files that describe the steps necessary to generate a Regolith ISO from a PPA.  Follow these steps with the Cubic ISO builder to generate an ISO.  Boot a test environment with the ISO to perform testing.
+
 ## Perform a Regolith Release
 
 ## Add a New Package to Regolith
