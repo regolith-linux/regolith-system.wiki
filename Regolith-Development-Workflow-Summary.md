@@ -64,7 +64,19 @@ $ ./sync-pkg-version.sh unstable regolith-compositor-compton-glx
 * It's configured to pause 20 minutes between copies, so will take some time to complete.  When it's done, check the PPA page ([unstable](https://launchpad.net/~regolith-linux/+archive/ubuntu/unstable), [stable](https://launchpad.net/~regolith-linux/+archive/ubuntu/stable), [release](https://launchpad.net/~regolith-linux/+archive/ubuntu/release)) to determine if the copies were successful.  If not, run the script again until all supported Ubuntu versions have the same version.
 
 
-## Promote Packages from `unstable` to `stable`.
+## Promote Packages from `unstable` to `stable`
+
+Once a package has been tested in `unstable` by the developer of the change (and possibly others), it can be promoted to `stable` (and eventually `release`, but this requires planning and coordination).  The `stable` PPA is intended to provide "beta" level quality of package updates for those that are willing to add some risk in exchange for earlier fixes and features.  Most users are expected to use `release` and so the pool of users should be relatively small.  This gives more time for testing and a smaller risk when issues are discovered.
+
+Package promotion is essentially just copying packages, as we did in the task above to sync a package's versions across Ubuntu versions.  The difference is that instead of copying between Ubuntu versions, we are first copying from source PPA to target PPA (same Ubuntu version), and then across Ubuntu versions within the target PPA.
+
+There is a script in `regolith-builder` specific to this task.  It essentially works as the package sync script, it's just implementing the copies as described above.  Example that promotes `regolith-system` from `unstable` to `stable`: 
+
+```bash
+$ ./promote-stage.sh unstable stable regolith-system 
+```
+
+Note that this script has the same limitations and fragility of the sync versions script.  Timing copy operations can fail and so it's necessary to verify each time that the promotion worked as expected.  If the package was copied successfully to the target PPA but subsequent sync operations failed, then run the `sync-pkg-version.sh` script to clean up the package versions in the target PPA.
 
 ## Plan a Subsequent Regolith Release
 
@@ -74,7 +86,7 @@ $ ./sync-pkg-version.sh unstable regolith-compositor-compton-glx
 
 ## Add a New Package to Regolith
 
-* Update Package Model
+## Update Package Model
 
 # Rules
 
