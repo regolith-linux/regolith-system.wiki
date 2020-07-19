@@ -80,6 +80,17 @@ Note that this script has the same limitations and fragility of the sync version
 
 ## Plan a Subsequent Regolith Release
 
+Keeping it simple, we rely on the [GitHub project planning feature](https://github.com/orgs/regolith-linux/projects) available in the Regolith organization.  Workflow:
+
+* Create a new project to house and manage issues related to the release.  Generally 3 columns seems to work well (not done, in process, complete).
+* Go through the GitHub issues and determine which issues have or should be fixed in the project created in the above step.  For those issues, specify the project in the drop-down to the right.
+* As issues are created, continue to add them to the new project as-needed.
+* Any features that are expected to be in the release, and do not already have issues, need to have issues created so they can be tracked in the project.  Ideally, the project should define all changes that were made from the previous version.
+* As bugs get fixed and features get implemented, use the project facility to synchronize the issue status with the project status.
+* Once the scope is finalized for the release and all associated issues are in the "done" column, the project is complete.
+* Use the project link to communicate with users and other contributors the status of the release or an issue associated with the release.
+* Once a project is complete (has been shipped, no critical bugs), the project can be marked as complete.
+
 ## Test a Snapshot of Regolith for a Release
 
 ## Perform a Regolith Release
