@@ -157,3 +157,4 @@ Steps to add a new package model for a new Regolith version:
 # Rules
 
 ## R1: Packages should be published with changelog entry of oldest supported Ubuntu release (`bionic` as of 7/2/2020).
+## R2: For packages which must maintain Ubuntu-version-specific differences, a distinct version string must be generated for each version of Ubuntu.  In this case, the package's git repo will maintain a branch named after the Ubuntu release it builds, with the exception of the branch `debian` always tracking the current production release of Ubuntu.
