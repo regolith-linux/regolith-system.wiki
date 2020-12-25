@@ -23,7 +23,7 @@ A better approach from a package management perspective is to allow for configur
 * `/etc/i3/config`: The default i3 config file used by vanilla i3.
 * `~/.config/regolith/i3/config`: The user-staged copy of the i3 config file in Regolith 1.2 - 1.5.1
 * `~/.config/regolith/i3/config-generated`: The proposed config file generated at session init with partial mode on.
-* `/etc/regolith/i3/config-baseline`: A reasonable default i3 config file for Regolith to fallback to in the case that an error occurs when generating the partial-versioned i3 config file.
+* `/etc/regolith/i3/config-baseline`: A proposed default i3 config file for Regolith to fallback to in the case that an error occurs when generating the partial-versioned i3 config file.  (This file would only exist if it's possible to catch a majority of user configuration issues such that the fallback would be useful.)
 
 # Heuristics
 
