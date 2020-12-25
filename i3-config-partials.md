@@ -17,3 +17,21 @@ A better approach from a package management perspective is to allow for configur
 5. In the config partial mode, the composite config file should contain comments (or other metadata) such that the exact set of partials used in the composite can be known in the config file itself.
 6. In the case that there is a unrecoverable error in a config partial, a package provided default is used. (opposed to omitting some partials if they fail, etc..  meaning: the partial evaluation is all-or-nothing)
 
+# Heuristics
+
+This section describes at a high level how the i3 config partial system works.
+
+## Mode Determination
+
+* By default, the i3 config partial mode is `off`.
+* The existence of a file at `/etc/regolith/i3/config` shall mean that the config partial mode is `off`. (`S1`)
+* The existence of an Xresource key/value pair of `i3-wm.config.mode: default` shall mean that the config partial mode is `off`. (`S2`)
+* The existence of files within the directory `/etc/regolith/i3/conf.d` && `!S1` && `!S2` shall mean that the config partial mode is on.
+* Any ambiguity of states mentioned above shall result in i3 config partial mode as being `off`.
+
+
+## Partial Combination
+
+## Error Handling
+
+
