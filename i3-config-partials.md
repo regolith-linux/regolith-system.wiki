@@ -17,6 +17,14 @@ A better approach from a package management perspective is to allow for configur
 5. In the config partial mode, the composite config file should contain comments (or other metadata) such that the exact set of partials used in the composite can be known in the config file itself.
 6. In the case that there is a unrecoverable error in a config partial, a package provided default is used. (opposed to omitting some partials if they fail, etc..  meaning: the partial evaluation is all-or-nothing)
 
+# Files
+
+* `/etc/regolith/i3/config`: The i3 config file used in Regolith versions 1.2 - 1.5.1.
+* `/etc/i3/config`: The default i3 config file used by vanilla i3.
+* `~/.config/regolith/i3/config`: The user-staged copy of the i3 config file in Regolith 1.2 - 1.5.1
+* `~/.config/regolith/i3/config-generated`: The proposed config file generated at session init with partial mode on.
+* `/etc/regolith/i3/config-baseline`: A reasonable default i3 config file for Regolith to fallback to in the case that an error occurs when generating the partial-versioned i3 config file.
+
 # Heuristics
 
 This section describes at a high level how the i3 config partial system works.
@@ -26,11 +34,25 @@ This section describes at a high level how the i3 config partial system works.
 * By default, the i3 config partial mode is `off`.
 * The existence of a file at `/etc/regolith/i3/config` shall mean that the config partial mode is `off`. (`S1`)
 * The existence of an Xresource key/value pair of `i3-wm.config.mode: default` shall mean that the config partial mode is `off`. (`S2`)
-* The existence of files within the directory `/etc/regolith/i3/conf.d` && `!S1` && `!S2` shall mean that the config partial mode is on.
+* The existence of files within the directory (`/etc/regolith/i3/conf.d` || `~/.config/regolith/i3/conf.d`) && `!S1` && `!S2` shall mean that the config partial mode is `on`.
 * Any ambiguity of states mentioned above shall result in i3 config partial mode as being `off`.
 
+If partial config mode is off, the config file `/etc/regolith/i3/config` is passed to i3 in session init.
+If partial config mode is on, the complete config file is "compiled" from it's partials and staged in a user directory (`~/.config/regolith/i3/config-generated`).
 
 ## Partial Combination
+
+* `~/.config/regolith/i3/conf.d` is evaluated first, if files do not exist here then `/etc/regolith/i3/conf.d` is evaluated.  Either the user or the etc variant is used.  They are not combined in any way.
+* If the file `~/.config/regolith/i3/config-generated` exists, it is deleted.
+* A static header is written to `~/.config/regolith/i3/config-generated` describing that the file is generated and any manual edits will be lost, with links to the website for common desires such as disabling partial configs, where to put changes that stick, etc..
+* All files within the `conf.d` directory are read in filename descending sort order.  The path of the file and a timestamp are appended as a comment to `~/.config/regolith/i3/config-generated` and then the entire contents of the file is appended to `~/.config/regolith/i3/config-generated`.
+* After all files in the `conf.d` directory have been processed, i3 is loaded w/ the config file `~/.config/regolith/i3/config-generated`.
+
+TODO: Consider possible ways of detecting configuration failure and if detection is possible, load i3 w/ the baseline config file.
+
+## Observability
+
+## Debugging
 
 ## Error Handling
 
