@@ -52,8 +52,12 @@ TODO: Consider possible ways of detecting configuration failure and if detection
 
 ## Observability
 
-## Debugging
+It should be obvious to users how a generated i3 config file was composed. In order to facilitate this (as described above), each partial, when appended to the generated config file will add it's full file path name and timestamp of when it was appended.  The comment should use a unique string such that grepping the config file w/ said string would give a linear view of how the file was composed.
 
-## Error Handling
+## Debugging (TBD)
+
+In cases where the generated config file is somehow invalid (assuming such cases can be determined somehow), i3 errors will be written to `syslog`.  The baseline i3 config file will then be used to load i3. 
+
+## Error Handling (TBD)
 
 
