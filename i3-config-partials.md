@@ -34,6 +34,7 @@ This section describes at a high level how the i3 config partial system works.
 * By default, the i3 config partial mode is `off`.
 * The existence of a file at `/etc/regolith/i3/config` shall mean that the config partial mode is `off`. (`S1`)
 * The existence of an Xresource key/value pair of `i3-wm.config.mode: default` shall mean that the config partial mode is `off`. (`S2`)
+* The existence of an Xresource key/value pair of `i3-wm.config.mode: partial` shall mean that the config partial mode is `on`.
 * The existence of files within the directory (`/etc/regolith/i3/conf.d` || `~/.config/regolith/i3/conf.d`) && `!S1` && `!S2` shall mean that the config partial mode is `on`.
 * Any ambiguity of states mentioned above shall result in i3 config partial mode as being `off`.
 
