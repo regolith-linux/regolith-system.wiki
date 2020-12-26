@@ -60,6 +60,12 @@ In cases where the generated config file is somehow invalid (assuming such cases
 
 ## Error Handling (TBD)
 
+# Capabilities this Feature Enables
+* Ability to swap notification systems by installing packages
+* Ability to swap bar UI providers by installing packages
+* Collapse the "init script" in the compositor packages to just i3 config partials.
+* The `regolith-desktop-minimal` metapackage should be able to remove several dependencies such as rofication and i3-snapshot.
+
 # Proposed Changes in Regolith
 
 * The logic described in the `Heuristics` section will live in `regolith-gnome-session` which provides the session init logic, however this package name no longer accurately describes it's purpose.  The package should be deprecated and another, named `regolith-session` should take it's place.
