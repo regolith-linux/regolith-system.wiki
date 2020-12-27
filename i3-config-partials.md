@@ -67,6 +67,10 @@ In cases where the generated config file is somehow invalid (assuming such cases
 * Collapse the "init script" in the compositor packages to just i3 config partials.
 * The `regolith-desktop-minimal` metapackage should be able to remove several dependencies such as rofication and i3-snapshot.
 
+# i3 Config file Decomposition Approach
+
+The i3 config file needs to be decomposed into partials in such a way that packages can most easily add their own configuration bits without overlapping or having gaps with other config partials.  For example, all i3bar configuration elements should be contributed in the same partial so that bar implementations can be cleanly swapped.  Colors, background applications, special modes are other examples of extension by package.
+
 # Proposed Changes in Regolith
 
 ## Logic
