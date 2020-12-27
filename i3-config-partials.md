@@ -374,5 +374,15 @@ bindsym $mod+r mode "Resize Mode"
 # Launch first time user experience script
 set_from_resource $i3-wm.program.ftui i3-wm.program.ftui /usr/bin/regolith-ftue
 exec --no-startup-id $i3-wm.program.ftui
+```
 
+To get a quick perspective regarding the components of a generated config file, grep the special comment sequence:
+
+```bash
+$ cat /home/kgilmer/.config/regolith/i3/config-generated | grep "#+"
+#+ /home/kgilmer/.config/regolith/i3/conf.d/01_meta-keybindings (1609024812)
+#+ /home/kgilmer/.config/regolith/i3/conf.d/10_workspaces (1609024812)
+#+ /home/kgilmer/.config/regolith/i3/conf.d/20_basic-keybindings (1609024812)
+#+ /home/kgilmer/.config/regolith/i3/conf.d/70_resize-mode (1609024813)
+#+ /home/kgilmer/.config/regolith/i3/conf.d/80_default-external-programs (1609024813)
 ```
