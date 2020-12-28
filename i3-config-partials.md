@@ -68,6 +68,10 @@ In cases where the generated config file is somehow invalid (assuming such cases
 
 i3 has a config file evaluation function, triggered via the "-C" command-line parameter.  This allows us to pre-check the config file before launching i3, and in the case of failure falling back to a known-good default and notifying the user of the issue.
 
+# Allowances for User Extension
+
+This approach to config partials can be utilized by users at two levels.  The "dotfiles" approach simply allows users to add files in thier dotfiles for whatever partials they prefer in their system.  This approach is file based and would rely on the aspect of this system in which the user directory `~/.config/regolith/i3/conf.d` is checked first and has the top priority for user
+
 # Capabilities this Feature Enables
 * Ability to swap notification systems by installing packages
 * Ability to swap bar UI providers by installing packages
@@ -83,6 +87,7 @@ The i3 config file needs to be decomposed into partials in such a way that packa
 1. The ideal topology and granularity for i3 partial files such that package managers can cleanly integrate behaviors.
 2. The most appropriate notification tool to flag i3 config files as being invalid.  `i3-nagbar` or `notify-send` or ...
 3. Rules of thumb where the line is drawn between "configure via package existence" vs "configure via Xresource kvp existence".
+4. Should system (`/etc/regolith/...`) vs user (`~/.config/regolith/...`) be EITHER/OR or combinational?
 
 # Proposed Changes in Regolith
 
