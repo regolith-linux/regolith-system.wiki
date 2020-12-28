@@ -52,7 +52,13 @@ If partial config mode is on, the complete config file is "compiled" from it's p
 
 ## Observability
 
-It should be obvious to users how a generated i3 config file was composed. In order to facilitate this (as described above), each partial, when appended to the generated config file will add it's full file path name and timestamp of when it was appended.  The comment should use a unique string such that grepping the config file w/ said string would give a linear view of how the file was composed.
+It should be obvious to users how a generated i3 config file was composed. In order to facilitate this (as described above), each partial, when appended to the generated config file will add it's full file path name and timestamp of when it was appended.  The comment should use a unique string such that grepping the config file w/ said string would give a linear view of how the file was composed.  Example, from a user overridden i3 config partial tree:
+
+```
+...
+#+ /home/kgilmer/.config/regolith/i3/conf.d/10_workspaces (1609024812)
+...
+```
 
 ## Debugging
 
