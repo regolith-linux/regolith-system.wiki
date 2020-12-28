@@ -8,7 +8,7 @@ This page describes an approach to the decomposition of an i3-gaps config file i
 
 i3 and it's variations do not allow for the ability to discover and load configuration partials at start time.  Rather, a complete file is defaulted or specified via command-line parameters.  The i3 project [does not see this as a feature they care about at this time](https://github.com/i3/i3/issues/4192), however for a project such as Regolith, a single config file presents problems at the packaging level.  Linux package managers such as Debian's `dpkg` maintain consistency among packages partly by ensuring that only one given installed package "owns" a given file on the root file system.  This means that multiple packages cannot contribute to a single file.  There is a direct relationship between any installed file in the root filesystem and a package that installed it.  However, as a single-file, Regolith integrates several smaller components to provide functionality such as color themes, advanced workspace management, and other features.  Any feature that requires integration in the i3 config file essentially becomes a hard dependency in Regolith.  A single config file must be provided by a single Debian package, and that package's control file must expose the dependency relationships found in that i3 config file.  
 
-A better approach from a package management perspective is to allow for configuration partials, or simply small pieces of a config file that can be composed together at runtime to form a single, complete file.  This approach breaks the one-config-file, one-package problem.  Any package may contribute a partial which can be managed independently from others.  A nuance to this is that no single file can be relied upon as a top level description of all sub-files.  For example, shipping a file w/ `#include <>` directives would suffer the same scaling issues as that file itself would need to be modified by multiple packages.  Rather, a convention such as a `conf.d` directory is required. Discovery is enabled by simply specifying that all files within a `conf.d` directory shall be considered partials.  Any package is free then to contribute it's file into this directory and not require further work to integrate into the host system.
+A better approach from a package management perspective is to allow for configuration partials, or simply small pieces of a config file that can be composed together at runtime to form a single, complete file.  This approach breaks the one-config-file, one-package problem.  Any package may contribute a partial which can be managed independently from others.  A nuance to this is that no single file can be relied upon as a top level description of all sub-files.  For example, shipping a file with `#include <>` directives would suffer the same scaling issues as that file itself would need to be modified by multiple packages.  Rather, a convention such as a `conf.d` directory is required. Discovery is enabled by simply specifying that all files within a `conf.d` directory shall be considered partials.  Any package is free then to contribute it's file into this directory and not require further work to integrate into the host system.
 
 ## Why Now?
 
@@ -61,11 +61,11 @@ If partial config mode is on, the complete config file is "compiled" from it's p
 * A static header comment is written to `~/.config/regolith/i3/config-generated` describing that the file is generated and any manual edits will be lost, with links to the website for common desires such as disabling partial configs, where to put changes that stick, etc..
 * All files within the `conf.d` directory are read in filename descending sort order.  The path of the file and a timestamp are appended as a comment to `~/.config/regolith/i3/config-generated` and then the entire contents of the file is appended to `~/.config/regolith/i3/config-generated`.
 * The generated config file is evaluated to ensure it is valid with `i3 -C ~/.config/regolith/i3/config-generated`.  If the config file is invalid, the `/etc/regolith/i3/config-baseline` file is used.  A notification is sent to the user noting the fallback event.
-* If the eval check passes, i3 is loaded w/ the config file `~/.config/regolith/i3/config-generated`.
+* If the eval check passes, i3 is loaded with the config file `~/.config/regolith/i3/config-generated`.
 
 ## Observability
 
-It should be obvious to users how a generated i3 config file was composed. In order to facilitate this (as described above), each partial, when appended to the generated config file will add it's full file path name and timestamp of when it was appended.  The comment should use a unique string such that grepping the config file w/ said string would give a linear view of how the file was composed.  Example, from a user overridden i3 config partial tree:
+It should be obvious to users how a generated i3 config file was composed. In order to facilitate this (as described above), each partial, when appended to the generated config file will add it's full file path name and timestamp of when it was appended.  The comment should use a unique string such that grepping the config file with said string would give a linear view of how the file was composed.  Example, from a user overridden i3 config partial tree:
 
 ```
 ...
@@ -142,10 +142,10 @@ In the following proposed package structure, the term "i3 config partial" is red
 
 ## Documentation
 
-* Rewrite all configuration documentation associated w/ the i3 config file.  Clearly explain levels of evaluation and recommended approaches to over rides (Xresources, config partials, i3 config file)
+* Rewrite all configuration documentation associated with the i3 config file.  Clearly explain levels of evaluation and recommended approaches to over rides (Xresources, config partials, i3 config file)
 * Remove or reword all documentation advising against user-staged i3 config files.
 * Remove or reword all documentation referencing `/etc/regolight/i3/config` and `~/.config/regolith/i3/config`.
-* Add a high-level description of this facility w/ steps for configuring (add a partial, remove a partial, stage partials, etc.)
+* Add a high-level description of this facility with steps for configuring (add a partial, remove a partial, stage partials, etc.)
 
 # Proof of Concept Implementation
 Something like the following script may be called from within `/usr/bin/regolith-session-init` rather than calling i3 directly:
