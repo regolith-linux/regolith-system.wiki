@@ -68,15 +68,17 @@ In cases where the generated config file is somehow invalid (assuming such cases
 
 i3 has a config file evaluation function, triggered via the "-C" command-line parameter.  This allows us to pre-check the config file before launching i3, and in the case of failure falling back to a known-good default and notifying the user of the issue.
 
-# Allowances for User Extension
-
-This approach to config partials can be utilized by users at two levels.  The "dotfiles" approach simply allows users to add files in thier dotfiles for whatever partials they prefer in their system.  This approach is file based and would rely on the aspect of this system in which the user directory `~/.config/regolith/i3/conf.d` is checked first and has the top priority for user
-
 # Capabilities this Feature Enables
 * Ability to swap notification systems by installing packages
 * Ability to swap bar UI providers by installing packages
 * Collapse the "init script" in the compositor packages to just i3 config partials.
 * The `regolith-desktop-minimal` metapackage should be able to remove several dependencies such as rofication and i3-snapshot.
+
+## Allowances for User Extension
+
+This approach to config partials can be utilized by users at two levels.  The "dotfiles" approach simply allows users to add files in thier dotfiles for whatever partials they prefer in their system.  This approach is file based and would rely on the aspect of this system in which the user directory `~/.config/regolith/i3/conf.d` is checked first and has the top priority for user config paritals.
+
+Secondly, users can create their own OS packages that can be hosted and installed by others.  This requires more care, development, and infrastructure support but would also enable the package management discovery, selection, and uniqueness logic of the package management system to be applied to config partials.  For example, `apt` guarantees that of the Regolith compositor packages, one and only one must be installed.
 
 # i3 Config file Decomposition Approach
 
