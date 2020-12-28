@@ -51,8 +51,8 @@ This section describes at a high level how the i3 config partial system works.
 * The existence of files within the directory (`/etc/regolith/i3/conf.d` || `~/.config/regolith/i3/conf.d`) && `!S1` && `!S2` shall mean that the config partial mode is `on`.
 * Any ambiguity of states mentioned above shall result in i3 config partial mode as being `off`.
 
-If partial config mode is off, the config file `/etc/regolith/i3/config` is passed to i3 in session init.
-If partial config mode is on, the complete config file is "compiled" from it's partials and staged in a user directory (`~/.config/regolith/i3/config-generated`).
+If partial config mode is off, the config file (`~/.config/regolith/i3/config` || `/etc/regolith/i3/config`) is passed to i3 in session init.
+If partial config mode is on, the complete config file is "compiled" from it's partials and staged in a user directory (`~/.config/regolith/i3/config-generated`) which is passed to `i3-gaps` during session init.
 
 ## Partial Combination
 
