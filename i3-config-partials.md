@@ -97,7 +97,7 @@ In the following proposed package structure, the term "i3 config partial" is red
 | | `10_workspaces` | regolith-i3cp-workspaces | Specify the names of workspaces.  |
 | | `15_primary-keybindings` | regolith-i3cp-primary-keybindings | Specify keybindings for basic i3 workflow that has no external dependencies. |
 | | `50_resize-mode` | `regolith-i3cp-resize-mode` | Default resize mode keybindings |
-| ... | ... | ... |
+| ... | ... | ... | ... |
 
 ## Documentation
 
