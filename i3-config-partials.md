@@ -89,7 +89,7 @@ The i3 config file needs to be decomposed into partials in such a way that packa
 1. The ideal topology and granularity for i3 partial files such that package managers can cleanly integrate behaviors.
 2. The most appropriate notification tool to flag i3 config files as being invalid.  `i3-nagbar` or `notify-send` or ...
 3. Rules of thumb where the line is drawn between "configure via package existence" vs "configure via Xresource kvp existence".
-4. Should system (`/etc/regolith/...`) vs user (`~/.config/regolith/...`) be EITHER/OR or combinational?
+4. Should system (`/etc/regolith/...`) vs user (`~/.config/regolith/...`) be EITHER/OR or combinational?  (By nature, combinational does not make exclusion simple (omitting an installed file), so EITHER/OR seems safer.)
 
 # Proposed Changes in Regolith
 
@@ -110,6 +110,14 @@ In the following proposed package structure, the term "i3 config partial" is red
 | | `regolith-i3cp-workspaces` | `10_workspaces` | Specify the names of workspaces.  |
 | | `regolith-i3cp-primary-keybindings` | `15_primary-keybindings` | Specify keybindings for basic i3 workflow that has no external dependencies. |
 | | `regolith-i3cp-resize-mode` | `50_resize-mode` | Default resize mode keybindings |
+| | `regolith-i3cp-session` | `55_session_keybindings` | Default session keybindings (log out, etc.) |
+| | `regolith-i3cp-config` | `60_config_keybindings` | Default configuration keybindings (Set wifi network, etc.) |
+| | `regolith-i3cp-appearance` | `65_appearance` | Default appearance declarations (gap size, color mapping) |
+| | `regolith-i3cp-network` | `67_network` | Default network keybindings and execs |
+| | `regolith-i3cp-bar` | `70_bar` | Default bar declarations, should be possible use another bar implementation entirely with this partial. |
+| ... | ... | ... | ... |
+| `regolith-ftue` | | 15_first-time-user-experience | Keybingings and execs for new users |
+| `regolith-unclutter` | | 21_unclutter | exec for unclutter |
 | ... | ... | ... | ... |
 | `regolith-rofication` | `regolith-i3cp-notification` | `80_notification` | Keybindings and execs for notification system. |
 | `regolith-i3-snapshot` | | `75_i3-shapshot` | Keybindings for `i3-snapshot`. |
