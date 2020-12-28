@@ -84,7 +84,7 @@ i3 has a config file evaluation function, triggered via the "-C" command-line pa
 # Capabilities this Feature Enables
 * Ability to swap notification systems by installing packages
 * Ability to swap bar UI providers by installing packages
-* Collapse the "init script" in the compositor packages to just i3 config partials.
+* Remove the "init script" in the compositor packages to just i3 config partials.
 * The `regolith-desktop-minimal` metapackage should be able to remove several dependencies such as rofication and i3-snapshot.
 
 ## Allowances for User Extension
