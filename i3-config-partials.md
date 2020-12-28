@@ -44,22 +44,23 @@ If partial config mode is on, the complete config file is "compiled" from it's p
 ## Partial Combination
 
 * `~/.config/regolith/i3/conf.d` is evaluated first, if files do not exist here then `/etc/regolith/i3/conf.d` is evaluated.  Either the user or the etc variant is used.  They are not combined in any way.
-* If the file `~/.config/regolith/i3/config-generated` exists, it is deleted.
-* A static header is written to `~/.config/regolith/i3/config-generated` describing that the file is generated and any manual edits will be lost, with links to the website for common desires such as disabling partial configs, where to put changes that stick, etc..
+* If the file `~/.config/regolith/i3/config-generated` exists, it is overwritten.
+* A static header comment is written to `~/.config/regolith/i3/config-generated` describing that the file is generated and any manual edits will be lost, with links to the website for common desires such as disabling partial configs, where to put changes that stick, etc..
 * All files within the `conf.d` directory are read in filename descending sort order.  The path of the file and a timestamp are appended as a comment to `~/.config/regolith/i3/config-generated` and then the entire contents of the file is appended to `~/.config/regolith/i3/config-generated`.
-* After all files in the `conf.d` directory have been processed, i3 is loaded w/ the config file `~/.config/regolith/i3/config-generated`.
-
-TODO: Consider possible ways of detecting configuration failure and if detection is possible, load i3 w/ the baseline config file.
+* The generated config file is evaluated to ensure it is valid with `i3 -C ~/.config/regolith/i3/config-generated`.  If the config file is invalid, the `/etc/regolith/i3/config-baseline` file is used.  A notification is sent to the user noting the fallback event.
+* If the eval check passes, i3 is loaded w/ the config file `~/.config/regolith/i3/config-generated`.
 
 ## Observability
 
 It should be obvious to users how a generated i3 config file was composed. In order to facilitate this (as described above), each partial, when appended to the generated config file will add it's full file path name and timestamp of when it was appended.  The comment should use a unique string such that grepping the config file w/ said string would give a linear view of how the file was composed.
 
-## Debugging (TBD)
+## Debugging
 
-In cases where the generated config file is somehow invalid (assuming such cases can be determined somehow), i3 errors will be written to `syslog`.  The baseline i3 config file will then be used to load i3. 
+In cases where the generated config file is somehow invalid (assuming such cases can be determined somehow), any error text of the error will be passed via a system notification to the user.  The user may then inspect the generated config file and look for errors.  Because of the comment headers for each section, finding each source file should be clear.
 
-## Error Handling (TBD)
+## Error Handling
+
+i3 has a config file evaluation function, triggered via the "-C" command-line parameter.  This allows us to pre-check the config file before launching i3, and in the case of failure falling back to a known-good default and notifying the user of the issue.
 
 # Capabilities this Feature Enables
 * Ability to swap notification systems by installing packages
@@ -70,6 +71,11 @@ In cases where the generated config file is somehow invalid (assuming such cases
 # i3 Config file Decomposition Approach
 
 The i3 config file needs to be decomposed into partials in such a way that packages can most easily add their own configuration bits without overlapping or having gaps with other config partials.  For example, all i3bar configuration elements should be contributed in the same partial so that bar implementations can be cleanly swapped.  Colors, background applications, special modes are other examples of extension by package.
+
+# Known Open Design Questions
+
+1. The ideal topology and granularity for i3 partial files such that package managers can cleanly integrate behaviors.
+2. The most appropriate notification tool to flag i3 config files as being invalid.  `i3-nagbar` or `notify-send` or ...
 
 # Proposed Changes in Regolith
 
