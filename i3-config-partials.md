@@ -83,9 +83,9 @@ The i3 config file needs to be decomposed into partials in such a way that packa
 ## Logic
 
 * The logic described in the `Heuristics` section will live in `regolith-gnome-session` which provides the session init logic, however this package name no longer accurately describes it's purpose.  The package should be deprecated and another, named `regolith-session` should take it's place.
-* The package `regolith-i3-gaps` will no longer ship `/etc/regolith/i3/config` but rather `/etc/regolith/i3/config-baseline` as well as the subset of partials necessary for a working i3 install, but offering no functionality provided by other packages in `regolith` (for example rofication or the compositors).  The granularity and structure of the partials is TBD.
+* The package `regolith-i3-gaps` will no longer ship `/etc/regolith/i3/config` but rather `/etc/regolith/i3/config-baseline` as well as the subset of partials necessary for a working i3 install, but offering no functionality provided by other packages in `regolith` (for example rofication or the compositors).
 * Other packages that contribute some functionality that integrates into i3 will begin shipping their own partials (for example `/etc/regolith/i3/conf.d/30_rofication`).
-* `regolith-desktop*` meta packages will be refactored to remove hard dependencies given the new structure.  `regolith-desktop-minimal` should require almost nothing beyond `regolith-i3-gaps-config`.
+* `regolith-desktop*` meta packages will be refactored to remove hard dependencies given the new structure.  `regolith-desktop-minimal` should require nothing i3-specific beyond `regolith-i3-gaps-config` and `regolith-compositor-none`.
 
 ## Packaging (Volatile)
 
