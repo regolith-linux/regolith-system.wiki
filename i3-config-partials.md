@@ -76,6 +76,7 @@ The i3 config file needs to be decomposed into partials in such a way that packa
 
 1. The ideal topology and granularity for i3 partial files such that package managers can cleanly integrate behaviors.
 2. The most appropriate notification tool to flag i3 config files as being invalid.  `i3-nagbar` or `notify-send` or ...
+3. Rules of thumb where the line is drawn between "configure via package existence" vs "configure via Xresource kvp existence".
 
 # Proposed Changes in Regolith
 
@@ -85,6 +86,16 @@ The i3 config file needs to be decomposed into partials in such a way that packa
 * The package `regolith-i3-gaps` will no longer ship `/etc/regolith/i3/config` but rather `/etc/regolith/i3/config-baseline` as well as the subset of partials necessary for a working i3 install, but offering no functionality provided by other packages in `regolith` (for example rofication or the compositors).  The granularity and structure of the partials is TBD.
 * Other packages that contribute some functionality that integrates into i3 will begin shipping their own partials (for example `/etc/regolith/i3/conf.d/30_rofication`).
 * `regolith-desktop*` meta packages will be refactored to remove hard dependencies given the new structure.  `regolith-desktop-minimal` should require almost nothing beyond `regolith-i3-gaps-config`.
+
+## Packaging
+
+In the following proposed package structure, the term "i3 config partial" is reduced to `i3cp` in package names to denote packages that contribute config partials to Regolith.
+
+| Package | Partial File(s) | Purpose |
+| ----------- | ----------- | ----------- |
+| `regolith-i3-gaps-config` | `01_documentation` | Comments for the user explaining how to read and configure the Regolith i3 file. |
+| `regolith-i3cp-workspaces  | `10_workspaces` | Specify the names of workspaces.  |
+| ... | ... | ... |
 
 ## Documentation
 
