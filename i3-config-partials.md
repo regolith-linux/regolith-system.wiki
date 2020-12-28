@@ -28,7 +28,7 @@ However, i3 is a key integration point in the Regolith desktop environment. Not 
 ## Anti-requirements
 
 * There is no meta-language or additional commands added to the i3 config file syntax. All predication relies on filesystem semantics.
-* There is no complex logic regarding the source of partial files.  They are either provided by the system in `/etc/regolith/i3/conf.d` or specified by the user in `~/.config/regolith/i3/conf.d`.
+* There is no complex logic regarding the source of partial files.  They are either provided by the system in `/etc/regolith/i3/conf.d` (secondary) or specified by the user in `~/.config/regolith/i3/conf.d` (primary).
 
 # Files
 
