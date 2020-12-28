@@ -89,12 +89,14 @@ The i3 config file needs to be decomposed into partials in such a way that packa
 
 ## Packaging
 
-In the following proposed package structure, the term "i3 config partial" is reduced to `i3cp` in package names to denote packages that contribute config partials to Regolith.
+In the following proposed package structure, the term "i3 config partial" is reduced to `i3cp` in package names to denote packages that contribute config partials to Regolith.  Virtual packages allow users to specify alternatives for defaults.  For example, an alternative resize mode partial `foo-i3cp-resize` may use different sets of keys or have different UI treatments, and would provide the virtual package `regolith-i3cp-resize-mode`.  This allows the package manager to ensure one and only one keybindings partial is installed.
 
-| Package | Partial File(s) | Purpose |
+| Package | Virtual Slot | Partial File(s) | Purpose |
 | ----------- | ----------- | ----------- |
-| `regolith-i3-gaps-config` | `01_documentation` | Comments for the user explaining how to read and configure the Regolith i3 file. |
-| `regolith-i3cp-workspaces  | `10_workspaces` | Specify the names of workspaces.  |
+| `regolith-i3-gaps-config` | | `01_documentation` | Comments for the user explaining how to read and configure the Regolith i3 file. |
+| | `10_workspaces` | regolith-i3cp-workspaces | Specify the names of workspaces.  |
+| | `15_primary-keybindings` | regolith-i3cp-primary-keybindings | Specify keybindings for basic i3 workflow that has no external dependencies. |
+| | `50_resize-mode` | `regolith-i3cp-resize-mode` | Default resize mode keybindings |
 | ... | ... | ... |
 
 ## Documentation
