@@ -10,6 +10,12 @@ i3 and it's variations do not allow for the ability to discover and load configu
 
 A better approach from a package management perspective is to allow for configuration partials, or simply small pieces of a config file that can be composed together at runtime to form a single, complete file.  This approach breaks the one-config-file, one-package problem.  Any package may contribute a partial which can be managed independently from others.  A nuance to this is that no single file can be relied upon as a top level description of all sub-files.  For example, shipping a file w/ `#include <>` directives would suffer the same scaling issues as that file itself would need to be modified by multiple packages.  Rather, a convention such as a `conf.d` directory is required. Discovery is enabled by simply specifying that all files within a `conf.d` directory shall be considered partials.  Any package is free then to contribute it's file into this directory and not require further work to integrate into the host system.
 
+## Why Now?
+
+When people open issues against i3 asking for functionality like this, a common response is to implement something like what is described here.  Why has Regolith avoided doing so until now and why change?  Regolith as a project strives to implement the least amount of code to provide a usable desktop environment. Many of the i3 config preprocessor schemes add additional logic, syntax, special cases, and caveats that would not exist in a "pure" i3 system.  To avoid user friction and confusion regarding i3 configuration, these approaches have been avoided.
+
+However, i3 is a key integration point in the Regolith desktop environment. Not only user actions but also background processes and various small UI programs are initialized via the i3 config file.  Because of reasons stated above, it becomes difficult to add optional or system-dependent logic.  Sometimes features and customization cannot be added as there is no simple way of making the functionality optional.  Additionally, for Regolith to run on a variety of systems, the core dependencies should be as small as possible.  With a monolithic file this is not possible. Lastly, while the Xresource facility provides a powerful way of extending i3 without changing the config file, it is verbose.  This verbosity itself becomes an issue for users when trying to understand and modify Regolith's i3 config file.
+
 # Requirements
 
 1. Traditional configuration forms should not regress functionally in any way.  
@@ -18,6 +24,11 @@ A better approach from a package management perspective is to allow for configur
 4. Config mode is either-or.  i3 always consumes just a single config file, but where that config file comes from is based on the presence/absence of files in specific places on the file system.  (`i3 --moreversion`) should be all it takes to know which "mode" a user is in.)
 5. In the config partial mode, the composite config file should contain comments (or other metadata) such that the exact set of partials used in the composite can be known in the config file itself.
 6. In the case that there is a unrecoverable error in a config partial, a package provided default is used. (opposed to omitting some partials if they fail, etc..  meaning: the partial evaluation is all-or-nothing)
+
+## Anti-requirements
+
+* There is no meta-language or additional commands added to the i3 config file syntax. All predication relies of filesystem semantics.
+* There is no complex logic regarding the source of partial files.  They are either provided by the system in `/etc/regolith/i3/conf.d` or specified by the user in `~/.config/regolith/i3/conf.d`.
 
 # Files
 
