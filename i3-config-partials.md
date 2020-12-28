@@ -87,17 +87,24 @@ The i3 config file needs to be decomposed into partials in such a way that packa
 * Other packages that contribute some functionality that integrates into i3 will begin shipping their own partials (for example `/etc/regolith/i3/conf.d/30_rofication`).
 * `regolith-desktop*` meta packages will be refactored to remove hard dependencies given the new structure.  `regolith-desktop-minimal` should require almost nothing beyond `regolith-i3-gaps-config`.
 
-## Packaging
+## Packaging (Volatile)
 
 In the following proposed package structure, the term "i3 config partial" is reduced to `i3cp` in package names to denote packages that contribute config partials to Regolith.  Virtual packages allow users to specify alternatives for defaults.  For example, an alternative resize mode partial `foo-i3cp-resize` may use different sets of keys or have different UI treatments, and would provide the virtual package `regolith-i3cp-resize-mode`.  This allows the package manager to ensure one and only one keybindings partial is installed.
 
 | Package | Virtual Slot | Partial File(s) | Purpose |
 | ----------- | ----------- | ----------- | --------- |
 | `regolith-i3-gaps-config` | | `01_documentation` | Comments for the user explaining how to read and configure the Regolith i3 file. |
-| | `10_workspaces` | regolith-i3cp-workspaces | Specify the names of workspaces.  |
-| | `15_primary-keybindings` | regolith-i3cp-primary-keybindings | Specify keybindings for basic i3 workflow that has no external dependencies. |
-| | `50_resize-mode` | `regolith-i3cp-resize-mode` | Default resize mode keybindings |
+| | `regolith-i3cp-workspaces` | `10_workspaces` | Specify the names of workspaces.  |
+| | `regolith-i3cp-primary-keybindings` | `15_primary-keybindings` | Specify keybindings for basic i3 workflow that has no external dependencies. |
+| | `regolith-i3cp-resize-mode` | `50_resize-mode` | Default resize mode keybindings |
 | ... | ... | ... | ... |
+| `regolith-rofication` | `regolith-i3cp-notification` | `80_notification` | Keybindings and execs for notification system. |
+| `regolith-i3-snapshot` | | `75_i3-shapshot` | Keybindings for `i3-snapshot`. |
+| ... | ... | ... | ... |
+| `regolith-compositor-none` | `regolith-i3cp-compositor` | `30_compositor` | Exec for no compositor (pass-through) |
+| `regolith-compositor-xcompmgr` | `regolith-i3cp-compositor` | `30_compositor` | Exec for compositor `xcompmgr` |
+| `regolith-compositor-compton-glx` | `regolith-i3cp-compositor` | `30_compositor` | Exec for compositor `compton` with `glx` backend. |
+| `regolith-compositor-picom-glx` | `regolith-i3cp-compositor` | `30_compositor` | Exec for compositor `picom` with `glx` backend. |
 
 ## Documentation
 
