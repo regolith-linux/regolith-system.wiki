@@ -28,7 +28,7 @@ However, i3 is a key integration point in the Regolith desktop environment. Not 
 ## Anti-requirements
 
 * There is no meta-language or additional commands added to the i3 config file syntax. All predication relies on filesystem semantics.
-* There is no complex logic regarding the source of partial files.  They are either provided by the system in `/etc/regolith/i3/conf.d` (secondary) or specified by the user in `~/.config/regolith/i3/conf.d` (primary).
+* There is no complex logic regarding the source of partial files.  They are either provided by the system in `/etc/regolith/i3/conf.d` (secondary) or specified by the user in `~/.config/regolith/i3/conf.d` (primary) (in the case that user-configurable extension is enabled).
 
 # Files
 
@@ -56,7 +56,7 @@ If partial config mode is on, the complete config file is "compiled" from it's p
 
 ## Partial Combination
 
-* `~/.config/regolith/i3/conf.d` is evaluated first, if files do not exist here then `/etc/regolith/i3/conf.d` is evaluated.  Either the user or the etc variant is used.  They are not combined in any way.
+* ~~`~/.config/regolith/i3/conf.d` is evaluated first, if files do not exist here then~~ `/etc/regolith/i3/conf.d` is evaluated.  Either the user or the etc variant is used.  They are not combined in any way.
 * If the file `~/.config/regolith/i3/config-generated` exists, it is overwritten.
 * A static header comment is written to `~/.config/regolith/i3/config-generated` describing that the file is generated and any manual edits will be lost, with links to the website for common desires such as disabling partial configs, where to put changes that stick, etc..
 * All files within the `conf.d` directory are read in filename descending sort order.  The path of the file and a timestamp are appended as a comment to `~/.config/regolith/i3/config-generated` and then the entire contents of the file is appended to `~/.config/regolith/i3/config-generated`.
@@ -89,9 +89,13 @@ i3 has a config file evaluation function, triggered via the "-C" command-line pa
 
 ## Allowances for User Extension
 
-This approach to config partials can be utilized by users at two levels.  The "dotfiles" approach simply allows users to add files in thier dotfiles for whatever partials they prefer in their system.  This approach is file based and would rely on the aspect of this system in which the user directory `~/.config/regolith/i3/conf.d` is checked first and has the top priority for user config paritals.
+Initially user extension by adding partials directly will not be supported.  This is to evaluate the supportability of this method of configuring i3 for the general Regolith user base. At some point we may decided to enable user extension, and if so the following applies:
+
+```
+This approach to config partials can be utilized by users at two levels.  The "dotfiles" approach simply allows users to add files in their dotfiles for whatever partials they prefer in their system.  This approach is file based and would rely on the aspect of this system in which the user directory `~/.config/regolith/i3/conf.d` is checked first and has the top priority for user config paritals.
 
 Secondly, users can create their own OS packages that can be hosted and installed by others.  This requires more care, development, and infrastructure support but would also enable the package management discovery, selection, and uniqueness logic of the package management system to be applied to config partials.  For example, `apt` guarantees that of the Regolith compositor packages, one and only one must be installed.
+```
 
 # i3 Config file Decomposition Approach
 
@@ -108,7 +112,7 @@ The i3 config file needs to be decomposed into partials in such a way that packa
 
 ## Logic
 
-* The logic described in the `Heuristics` section will live in `regolith-gnome-session` which provides the session init logic, however this package name no longer accurately describes it's purpose.  The package should be deprecated and another, named `regolith-session` should take it's place.
+* The logic described in the `Heuristics` section will live in `regolith-gnome-flashback` which provides the session init logic, however this package name no longer accurately describes it's purpose.  The package should be deprecated and another, named `regolith-session` should take it's place.
 * The package `regolith-i3-gaps` will no longer ship `/etc/regolith/i3/config` but rather `/etc/regolith/i3/config-baseline` as well as the subset of partials necessary for a working i3 install, but offering no functionality provided by other packages in `regolith` (for example rofication or the compositors).
 * Other packages that contribute some functionality that integrates into i3 will begin shipping their own partials (for example `/etc/regolith/i3/conf.d/30_rofication`).
 * `regolith-desktop*` meta packages will be refactored to remove hard dependencies given the new structure.  `regolith-desktop-minimal` should require nothing i3-specific beyond `regolith-i3-gaps-config` and `regolith-compositor-none`.
