@@ -454,3 +454,10 @@ $ cat /home/kgilmer/.config/regolith/i3/config-generated | grep "#+"
 #+ /home/kgilmer/.config/regolith/i3/conf.d/70_resize-mode (1609024813)
 #+ /home/kgilmer/.config/regolith/i3/conf.d/80_default-external-programs (1609024813)
 ```
+
+# Development Plan
+
+1. create the `regolith-session` source package w/ `regolith-session-flashback` binary package to host scripts from `regolith-gnome-session` and some form of the code on this page.
+2. create an experimental branch in `regolith-desktop` that references `regolith-session` rather than `regolith-gnome-flashback`.
+3. create an experimental branch in `regolith-i3-gaps-config` that breaks apart config as specified in this document.
+4. test/iterate
