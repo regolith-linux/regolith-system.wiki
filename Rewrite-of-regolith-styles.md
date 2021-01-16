@@ -4,7 +4,7 @@
 
 # Current Problems
 
-The general idea of Xresources as global key/value pairs used for system configuration works well.  `regolith-styles` was initially created with the idea that there would be one default look, and that other looks could be added over time.  While this works, the default look is tied directly to the `regolith-look` style, rather than provides as a `look` as others.  More significantly, the default occupies the root of the `styles` directory in the `/etc` tree.  The extension method requires that the root Xresource values are overridden such that a the configured look's files are referenced via include declarations rather than the default.  This convention was created before the notion of Xresource overrides was developed.  `regolith-styles` should be updated to take advantage of the Xresource overrides form of extension.  As it relates to the package management system, muliple looks are able to be installed on the same system concurrently, so the reliance on one and only one file to determine the correct `look` does not apply here.  Rather, an Xresource value itself needs to be used to determine the user-specified look to load.  In the current version, `look` loading is implicitly determined in the `regolith-session-init` script which looks for `~/.Xresources-regolith` and loads it if exists, otherwise falls back to `/etc/regolith/styles/root`.  
+The general idea of Xresources as global key/value pairs used for system configuration works well.  `regolith-styles` was initially created with the idea that there would be one default look, and that other looks could be added over time.  While this works, the default look is tied directly to the `regolith-look` style, rather than provides as a `look` as others.  This makes the system overall more difficult to reason about, as the "edges" are implicit.  More significantly, the default occupies the root of the `styles` directory in the `/etc` tree.  The extension method requires that the root Xresource values are overridden such that a the configured look's files are referenced via include declarations rather than the default.  This convention was created before the notion of Xresource overrides was developed.  Xresource loading and look selection should be updated to take advantage of the Xresource overrides form of extension.  As it relates to the package management system, multiple looks are able to be installed on the same system concurrently, so the reliance on one and only one file to determine the correct `look` does not apply here.  Rather, an Xresource value itself needs to be used to determine the user-specified look to load.  In the current version, `look` loading is implicitly determined in the `regolith-session-init` script which looks for `~/.Xresources-regolith` and loads it if exists, otherwise falls back to `/etc/regolith/styles/root`.  
 
 Additionally, there are some implicit conventions to how looks are loaded (e.g. assumption that all looks will be installed in `/etc/regolith/looks/[name]`.)
 
@@ -15,9 +15,20 @@ Additionally, there are some implicit conventions to how looks are loaded (e.g. 
 * `/etc/regolith/styles` tree will be deprecated.
 * All Regolith packaged looks will be in `/usr/share/regolith-look/[look name]`.
 
+## `regolith-session-init` logic summary
+
+### Before
+* Load look (all look files via `include` declarations) either in `~/.Xresources-regolith` or `/etc/regolith/styles/root`.
+
+### After
+* Load Xresource files `/etc/regolith/Xresources`, optionally load `~/.config/regolith/Xresources`.
+* Determine path to configured look via Xresource key `regolith.look`.
+* Load xresources from specified path.  (`/etc/regolith/Xresources` may be empty or only define `regolith.look`)
+
 # Benefits Gained from Breaking Changes
 
 * Less "magic" is needed for loading looks.
 * Less package dependencies and unnecessary coupling.
 * Look selection mechanism is an Xresource setting itself, reducing general variance. 
 * Minimal look will reduce the dependency closure such that a working Regolith configuration does not require specific fonts, themes, or other files.
+* Looks can be staged anywhere on the filesystem (`regolith.look` defines a path to a Xresource file, not a directory child from a hard-coded root), allowing users to create and share looks without `sudo` or packaging knowledge.
