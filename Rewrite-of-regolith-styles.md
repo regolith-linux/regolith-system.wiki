@@ -4,9 +4,17 @@
 
 # Current Problems
 
+## Organization and Parsing of Xresource files
+
 The general idea of Xresources as global key/value pairs used for system configuration works well.  `regolith-styles` was initially created with the idea that there would be one default look, and that other looks could be added over time.  While this works, the default look is tied directly to the `regolith-look` style, rather than provides as a `look` as others.  This makes the system overall more difficult to reason about, as the "edges" are implicit.  More significantly, the default occupies the root of the `styles` directory in the `/etc` tree.  The extension method requires that the root Xresource values are overridden such that a the configured look's files are referenced via include declarations rather than the default.  This convention was created before the notion of Xresource overrides was developed.  Xresource loading and look selection should be updated to take advantage of the Xresource overrides form of extension.  As it relates to the package management system, multiple looks are able to be installed on the same system concurrently, so the reliance on one and only one file to determine the correct `look` does not apply here.  Rather, an Xresource value itself needs to be used to determine the user-specified look to load.  In the current version, `look` loading is implicitly determined in the `regolith-session-init` script which looks for `~/.Xresources-regolith` and loads it if exists, otherwise falls back to `/etc/regolith/styles/root`.  
 
-Additionally, there are some implicit conventions to how looks are loaded (e.g. assumption that all looks will be installed in `/etc/regolith/looks/[name]`.)
+## Hard-coded location of Looks
+
+There are some implicit conventions to how looks are loaded (e.g. assumption that all looks will be installed in `/etc/regolith/looks/[name]`.)
+
+## Arbitrary color mapping definitions
+
+Regolith's early versions did not support overriding of Xresource values.  The initial styles were built to work with the Solarized color scheme.  Later, more color schemes were added but the common names which all color schemes must reference stuck to the Solarized naming convention.  There are various open source projects which provide color themes via Xresource mappings, such as base16.  If Regolith's color Xresource convention changes to adapt something like this, users can freely select from a very large set of existing color schemes.  Additionally, users wanting to add new schemes can utilize documentation and troubleshooting from those projects.
 
 # Proposed Changes
 
