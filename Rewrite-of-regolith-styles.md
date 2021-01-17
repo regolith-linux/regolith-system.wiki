@@ -29,10 +29,38 @@ Regolith's early versions did not support overriding of Xresource values.  The i
 ### Before
 * Load look (all look files via `include` declarations) either in `~/.Xresources-regolith` or `/etc/regolith/styles/root`.
 
+#### File Layout
+
+```
+/etc/regolith/styles/root
+/etc/regolith/styles/rofi
+/etc/regolith/styles/i3xrocks
+/etc/regolith/styles/st-term
+/etc/regolith/styles/gnome
+/etc/regolith/styles/i3-wm
+/etc/regolith/styles/gruvbox
+/etc/regolith/styles/gruvbox/root
+/etc/regolith/styles/gruvbox/...
+/etc/regolith/styles/lascaille/...
+/etc/regolith/styles/ubuntu/...
+/etc/regolith/styles/solarized-dark/...
+```
+
 ### After
 * Load Xresource files `/etc/regolith/Xresources`, optionally load `~/.config/regolith/Xresources`.
 * Determine path to configured look via Xresource key `regolith.look`.
 * Load xresources from specified path.  (`/etc/regolith/Xresources` may be empty or only define `regolith.look`)
+
+#### File Layout
+
+```
+/etc/regolith/Xresources [vended by regolith-look-minimal]
+/usr/share/regolith-look/minimal/... [vended by regolith-look-minimal]
+/usr/share/regolith-look/gruvbox/... [vended by regolith-look-gruvbox]
+/usr/share/regolith-look/lascaille/...
+/usr/share/regolith-look/ubuntu/...
+/usr/share/regolith-look/solarized-dark/...
+```
 
 # Benefits Gained from Breaking Changes
 
