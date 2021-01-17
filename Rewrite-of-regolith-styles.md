@@ -20,6 +20,10 @@ Regolith's early versions did not support overriding of Xresource values.  The i
 
 Rofi is a global modal dialog utility heavily used in default Regolith for user-initiated workflows, such as launching an app or searching for a window.  `regolith-styles` defines some elements for Rofi by default, so that Rofi's look is consistent with the desktop as a whole.  However if a user chooses to use something other than Rofi, the Xresources definitions cannot be removed.  They are coupled to the looks.  Ideally Xresource spinets or partials could be provided by a UI meta package such as `regolith-rofi-config` such that the Rofi-specific Xresource keys and any default values that may not be set in looks can be defined.  
 
+## Unnecessary Variation in Names
+
+The styles convention relies on `#define` preprocessor directives to map values to specific Xresource keys.  These mapping keys vary by name for no reason, adding unnecessary complexity.  Example: `gtk_theme` -> `gnome.gtk.theme`.
+
 # Proposed Changes
 
 * Rather than predicating on file existence of `~/.Xresources-regolith` to determine the loaded look, Xresource loading will be simplified by simply loading any Xresource partials found in `/etc/regolith/Xresources.d`, and then `~/.config/regolith/Xresources` if it exists, then, loading an Xresource file defined by the value of Xresource key `regolith.look`.  If this key does not exist or the file path is invalid, the default look (guaranteed to exist via package manager policy) path will be substituted (`/usr/share/regolith-look/minimal/root`).
@@ -28,6 +32,7 @@ Rofi is a global modal dialog utility heavily used in default Regolith for user-
 * All Regolith packaged looks will be in `/usr/share/regolith-look/[look name]`.
 * Update all references to color mappings to use a popular convention such as `base16`.
 * Regolith Looks will be broken into two forms: Looks and Component Mappings.  Looks define the colors, themes, etc that set the visual appearance of a look.  Component Mappings map those visual definitions to specific applications, for example i3-gaps.  Rather than, say `regolith-look-cahella` vending both Look definitions and Component Mapping definitions, it will only ship the former.  The i3-gaps metapackage `regolith-i3-gaps-config` instead ships the i3-specific Component Definition.  In this way, looks can be extended to be used by arbitrary components (e.g. Polybar) that a Look author is entirely unaware of.
+* Rename preprocessor includes to exactly match Xresource keys, substituting seperator char `.` for `_`.
 
 ## `regolith-session-init` logic summary
 
