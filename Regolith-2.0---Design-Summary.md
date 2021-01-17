@@ -4,9 +4,9 @@ This page describes new and refactored functionality in the next major version o
 
 # Themes
 
-* Make Regolith easier to maintain (Automation, consistency, simplicity)
-* Make Regolith easier to port (Package topology, coupling, dependencies)
-* Make Regolith more composable (Simpler user extension, more options for customization, smaller set of required dependencies)
+* Make Regolith easier to maintain (Automation, consistency, simplicity) [Design TBD]
+* Make Regolith easier to port (Package topology, coupling, dependencies) [Design TBD]
+* Make Regolith more composable (Simpler user extension, more options for customization, smaller set of required dependencies) [Design TBD]
 
 # Breaking Changes
 
