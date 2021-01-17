@@ -27,6 +27,7 @@ Rofi is a global modal dialog utility heavily used in default Regolith for user-
 * `/etc/regolith/styles` tree will be deprecated.
 * All Regolith packaged looks will be in `/usr/share/regolith-look/[look name]`.
 * Update all references to color mappings to use a popular convention such as `base16`.
+* Regolith Looks will be broken into two forms: Looks and Component Mappings.  Looks define the colors, themes, etc that set the visual appearance of a look.  Component Mappings map those visual definitions to specific applications, for example i3-gaps.  Rather than, say `regolith-look-cahella` vending both Look definitions and Component Mapping definitions, it will only ship the former.  The i3-gaps metapackage `regolith-i3-gaps-config` instead ships the i3-specific Component Definition.  In this way, looks can be extended to be used by arbitrary components (e.g. Polybar) that a Look author is entirely unaware of.
 
 ## `regolith-session-init` logic summary
 
