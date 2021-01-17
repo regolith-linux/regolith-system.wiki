@@ -16,10 +16,14 @@ There are some implicit conventions to how looks are loaded (e.g. assumption tha
 
 Regolith's early versions did not support overriding of Xresource values.  The initial styles were built to work with the Solarized color scheme.  Later, more color schemes were added but the common names which all color schemes must reference stuck to the Solarized naming convention.  There are various open source projects which provide color themes via Xresource mappings, such as base16.  If Regolith's color Xresource convention changes to adapt something like this, users can freely select from a very large set of existing color schemes.  Additionally, users wanting to add new schemes can utilize documentation and troubleshooting from those projects.
 
+## Coupling of Upstream Components and Xresource configuration
+
+Rofi is a global modal dialog utility heavily used in default Regolith for user-requested workflows, such as launching an app or searching for a window.  `regolith-styles` defines some elements for Rofi by default, so that Rofi's look is consistent with the desktop as a whole.  However if a user chooses to use something other than Rofi, the Xresources definitions cannot be removed.  They are coupled to the looks.  Ideally Xresource spinets or partials could be provided by a UI meta package such as `regolith-rofi-config` such that the Rofi-specific Xresource keys and any default values that may not be set in looks can be defined.  
+
 # Proposed Changes
 
-* Rather than predicating on file existence of `~/.Xresources-regolith` to determine the loaded look, Xresource loading will be simplified by simply loading `~/.config/regolith/Xresources` if it exists, then, loading an Xresource file defined by the value of Xresource key `regolith.look`.  If this key does not exist or the file path is invalid, the default look (guaranteed to exist via package manager policy) path will be substituted (`/usr/share/regolith-look/minimal/root`).
-* The `regolith-styles` package will be deprecated.  `regolith-look-minimal` will contain a basic set of Xresources to define a default style with the minimum possible set of files and dependencies (no background image, no dependencies on fonts not already on system if possible).  `regolith-look-minimal` will always be installed on a Regolith system.  Other looks can be wholly contained or `include` files from `/usr/share/regolith-look/minimal/root` if desired.
+* Rather than predicating on file existence of `~/.Xresources-regolith` to determine the loaded look, Xresource loading will be simplified by simply loading any Xresource partials found in `/etc/regolith/Xresources.d`, and then `~/.config/regolith/Xresources` if it exists, then, loading an Xresource file defined by the value of Xresource key `regolith.look`.  If this key does not exist or the file path is invalid, the default look (guaranteed to exist via package manager policy) path will be substituted (`/usr/share/regolith-look/minimal/root`).
+* The `regolith-styles` package will be deprecated.  `regolith-look-minimal` will contain a basic set of Xresources to define a default style with the minimum possible set of files and dependencies (no background image, no dependencies on fonts not already on system if possible).  `regolith-look-minimal` will always be installed on a Regolith system.  Other looks can be wholly contained via `include` directives from `/usr/share/regolith-look/minimal/root` if desired.
 * `/etc/regolith/styles` tree will be deprecated.
 * All Regolith packaged looks will be in `/usr/share/regolith-look/[look name]`.
 * Update all references to color mappings to use a popular convention such as `base16`.
@@ -47,14 +51,14 @@ Regolith's early versions did not support overriding of Xresource values.  The i
 ```
 
 ### After
-* Load Xresource files `/etc/regolith/Xresources`, optionally load `~/.config/regolith/Xresources`.
+* Load any Xresource files in `/etc/regolith/Xresources.d`, merge `~/.config/regolith/Xresources` if exists.
 * Determine path to configured look via Xresource key `regolith.look`.
 * Load xresources from specified path.  (`/etc/regolith/Xresources` may be empty or only define `regolith.look`)
 
 #### File Layout
 
 ```
-/etc/regolith/Xresources [vended by regolith-look-minimal]
+/etc/regolith/Xresources.d/regolith-look-minimal [vended by regolith-look-minimal]
 /usr/share/regolith-look/minimal/... [vended by regolith-look-minimal]
 /usr/share/regolith-look/gruvbox/... [vended by regolith-look-gruvbox]
 /usr/share/regolith-look/lascaille/...
@@ -69,3 +73,4 @@ Regolith's early versions did not support overriding of Xresource values.  The i
 * Look selection mechanism is an Xresource setting itself, reducing general variance. 
 * Minimal look will reduce the dependency closure such that a working Regolith configuration does not require specific fonts, themes, or other files.
 * Looks can be staged anywhere on the filesystem (`regolith.look` defines a path to a Xresource file, not a directory child from a hard-coded root), allowing users to create and share looks without `sudo` or packaging knowledge.
+* UI components not provided by default in Regolith can be added and supported via the Xresource facility.
