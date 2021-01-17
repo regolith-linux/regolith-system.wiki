@@ -1,3 +1,19 @@
+# Overview
+
+This page describes new and refactored functionality in the next major version of Regolith.
+
+# Themes
+
+* Make Regolith easier to maintain (Automation, consistency, simplicity)
+* Make Regolith easier to port (Package topology, coupling, dependencies)
+* Make Regolith more composable (Simpler user extension, more options for customization, smaller set of required dependencies)
+
+# Breaking Changes
+
 1. i3 config partials [[Design](https://github.com/regolith-linux/regolith-system/wiki/i3-Config-Partials)]
 2. decompose `regolith-styles` into `regolith-look-` packages [[Design](https://github.com/regolith-linux/regolith-system/wiki/Rewrite-of-regolith-styles)]
 3. remove hardcoded Xresource files `~/.Xresources-regolith` and `/etc/regolith/styles/root` [[Design](https://github.com/regolith-linux/regolith-system/wiki/Rewrite-of-regolith-styles)]
+
+# Non-breaking Changes
+
+1. Update `regolith-desktop` versioning scheme to be consistent w/ other packages. (`X.Y` -> `X.Y.Z`)
