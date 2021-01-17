@@ -22,6 +22,7 @@ Regolith's early versions did not support overriding of Xresource values.  The i
 * The `regolith-styles` package will be deprecated.  `regolith-look-minimal` will contain a basic set of Xresources to define a default style with the minimum possible set of files and dependencies (no background image, no dependencies on fonts not already on system if possible).  `regolith-look-minimal` will always be installed on a Regolith system.  Other looks can be wholly contained or `include` files from `/etc/regolith/looks/minimal` if desired.
 * `/etc/regolith/styles` tree will be deprecated.
 * All Regolith packaged looks will be in `/usr/share/regolith-look/[look name]`.
+* Update all references to color mappings to use a popular convention such as `base16`.
 
 ## `regolith-session-init` logic summary
 
