@@ -1,6 +1,6 @@
 # Overview
 
-This page describes new and refactored functionality in the next major version of Regolith.
+This page describes new and refactored functionality proposed for the next major version of Regolith.
 
 # Themes
 
