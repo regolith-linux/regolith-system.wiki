@@ -24,6 +24,10 @@ Rofi is a global modal dialog utility heavily used in default Regolith for user-
 
 The styles convention relies on `#define` preprocessor directives to map values to specific Xresource keys.  These mapping keys vary by name for no reason, adding unnecessary complexity.  Example: `gtk_theme` -> `gnome.gtk.theme`.
 
+## Poor HiDPI support
+
+Some UI configuration such as Rofi specifies pixel values for window dimensions.  This causes HiDPI displays to have abnormally small windows.  Ideally a Look's configuration would seamlessly work with various screen densities without tweaks.
+
 # Proposed Changes
 
 * Rather than predicating on file existence of `~/.Xresources-regolith` to determine the loaded look, Xresource loading will be simplified by simply loading any Xresource partials found in `/etc/regolith/Xresources.d`, and then `~/.config/regolith/Xresources` if it exists, then, loading an Xresource file defined by the value of Xresource key `regolith.look`.  If this key does not exist or the file path is invalid, the default look (guaranteed to exist via package manager policy) path will be substituted (`/usr/share/regolith-look/minimal/root`).
