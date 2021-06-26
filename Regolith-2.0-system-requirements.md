@@ -12,3 +12,12 @@ This page describes system requirements for the Regolith 2.0 desktop environment
 
 * Debian Bullseye
 
+## Fedora
+
+* ???
+
+## OpenSUSE Leap
+
+* ???
+
+## Others ??
