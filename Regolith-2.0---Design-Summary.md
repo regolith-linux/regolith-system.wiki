@@ -13,6 +13,7 @@ This page describes new and refactored functionality proposed for the next major
 1. i3 config partials [[Design](https://github.com/regolith-linux/regolith-system/wiki/i3-Config-Partials)]
 2. decompose `regolith-styles` into `regolith-look-` packages [[Design](https://github.com/regolith-linux/regolith-system/wiki/Rewrite-of-regolith-styles)]
 3. Xresource loading changes  [[Xresource Loading](https://github.com/regolith-linux/regolith-system/wiki/Xresource-Loading)] [[regolith-look Design](https://github.com/regolith-linux/regolith-system/wiki/Rewrite-of-regolith-styles)]
+4. Distro Support [[Details](https://github.com/regolith-linux/regolith-system/wiki/regolith-2.0-system-requirements)]
 
 # Non-breaking Changes
 
