@@ -1,3 +1,7 @@
+# NOTE: Deprecated
+
+Most of this page is no longer relevant due to the [coming change](https://github.com/i3/i3/issues/4192) in i3 to enable config partials natively.
+
 # Overview
 
 This page describes an approach to the decomposition of an i3-gaps config file into partials that are combined at session init.
