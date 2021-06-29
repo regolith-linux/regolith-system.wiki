@@ -84,3 +84,7 @@ Some UI configuration such as Rofi specifies pixel values for window dimensions.
 * Minimal look will reduce the dependency closure such that a working Regolith configuration does not require specific fonts, themes, or other files.
 * Looks can be staged anywhere on the filesystem (`regolith.look` defines a path to a Xresource file, not a directory child from a hard-coded root), allowing users to create and share looks without `sudo` or packaging knowledge.
 * UI components not provided by default in Regolith can be added and supported via the Xresource facility.
+
+# Request for Comments
+
+Please see [this issue](https://github.com/regolith-linux/regolith-desktop/issues/587) to provide feedback.
