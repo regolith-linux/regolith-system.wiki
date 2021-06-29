@@ -18,7 +18,7 @@ Regolith's early versions did not support overriding of Xresource values.  The i
 
 ## Coupling of Upstream Components and Xresource configuration
 
-Rofi is a global modal dialog utility heavily used in default Regolith for user-initiated workflows, such as launching an app or searching for a window.  `regolith-styles` defines some elements for Rofi by default, so that Rofi's look is consistent with the desktop as a whole.  However if a user chooses to use something other than Rofi, the Xresources definitions cannot be removed.  They are coupled to the looks.  Ideally Xresource spinets or partials could be provided by a UI meta package such as `regolith-rofi-config` such that the Rofi-specific Xresource keys and any default values that may not be set in looks can be defined.  
+Rofi is a global modal dialog utility heavily used in default Regolith for user-initiated workflows, such as launching an app or searching for a window.  `regolith-styles` defines some elements for Rofi by default, so that Rofi's look is consistent with the desktop as a whole.  However if a user chooses to use something other than Rofi, the Xresources definitions cannot be removed.  They are coupled to the looks.  Ideally Xresource snippets or partials could be provided by a UI meta package such as `regolith-rofi-config` such that the Rofi-specific Xresource keys and any default values that may not be set in looks can be defined.  
 
 ## Unnecessary Variation in Names
 
