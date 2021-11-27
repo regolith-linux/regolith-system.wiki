@@ -13,7 +13,7 @@ Rather that relying on local development machines to submit source packages to l
 
 # Heuristics
 
-1. In GitHub, upon a commit into the main branch, the `debian/changelog` entry is checked.  If it specifies a new (unbuilt) version with a valid distro nickname (anything than "UNRELEASED"), then a script calls debuild to generate the source package and submit to the `unstable` repo.
+1. In GitHub, upon a commit into the main branch, the `debian/changelog` entry is checked.  If it specifies a new (unbuilt) version with a valid distro nickname (anything other than "UNRELEASED"), then a script calls debuild to generate the source package and submit to the `unstable` repo.
 2. Regolith maintainers periodically will promote the super set of packages from `unstable` to the `stable` when enough testing has been performed against the existing set of packages in `unstable`.
 3. When working towards a release, packages in `stable` are tested against new features and expected bug fixes.  Regressions are built into `unstable` and promoted up as described in step 2.  Once the scope of the release has been satisfied in `stable`, the packages are promoted to the `release` repo as part of a greater release effort (including docs, PR, etc.)
 
